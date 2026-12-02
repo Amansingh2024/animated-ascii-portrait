@@ -1,0 +1,12 @@
+{
+  "name": "pink-ascii-portrait",
+  "version": "1.0.0",
+  "description": "High-performance animated pink ASCII portrait renderer with spring-physics code reveal and interactive shimmer.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:assets": "node scripts/build-assets.js"
+  },
+  "keywords": ["ascii-art", "canvas", "generative-art", "portrait", "pink"],
+  "license": "MIT"
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animated ASCII Portrait</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <canvas id="ascii-canvas" aria-label="Animated ASCII portrait"></canvas>
+
+      <div class="drop-overlay" id="drop-overlay" aria-hidden="true">
+        <div class="drop-box">
+          <span class="drop-icon">✦</span>
+          <p>Drop any photo to render in ASCII</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="hud-toggle"
+        class="hud-toggle"
+        title="Toggle Controls (H)"
+        aria-label="Toggle Controls"
+      >
+        <span class="dot"></span>
+      </button>
+
+      <nav class="hud" id="hud" aria-label="Portrait Controls">
+        <button type="button" class="hud-btn hud-btn--primary" id="btn-replay" title="Replay Animation (Space)">
+          ↻ Replay
+        </button>
+
+        <div class="hud-divider" aria-hidden="true"></div>
+
+        <label class="hud-field">
+          <span>View</span>
+          <select id="select-crop" aria-label="Portrait View Mode">
+            <option value="full" selected>Full Photo</option>
+            <option value="right">Right Portrait</option>
+            <option value="left">Left Portrait</option>
+          </select>
+        </label>
+
+        <label class="hud-field">
+          <span>Color</span>
+          <select id="select-theme" aria-label="Color Mode">
+            <option value="truecolor" selected>True Color</option>
+            <option value="sakura">Sakura Pink</option>
+            <option value="mono">Crisp B&amp;W</option>
+          </select>
+        </label>
+
+        <label class="hud-field">
+          <span>Code</span>
+          <select id="select-charset" aria-label="Character Set">
+            <option value="portrait" selected>HD Portrait</option>
+            <option value="classic">ASCII</option>
+            <option value="binary">Binary 0/1</option>
+          </select>
+        </label>
+
+        <label class="hud-field">
+          <span>Detail</span>
+          <select id="select-density" aria-label="ASCII Grid Density">
+            <option value="1">Standard</option>
+            <option value="1.25" selected>HD Crisp</option>
+            <option value="1.5">Ultra</option>
+          </select>
+        </label>
+
+        <div class="hud-divider" aria-hidden="true"></div>
+
+        <label class="hud-btn" for="file-input" title="Upload another photo">
+          Upload
+          <input type="file" id="file-input" accept="image/*" hidden />
+        </label>
+
+        <button type="button" class="hud-btn" id="btn-export" title="Save high-res PNG">
+          Save PNG
+        </button>
+      </nav>
+    </main>
+
+    <script src="src/portraitData.js"></script>
+    <script src="src/config.js"></script>
+    <script src="src/imageProcessor.js"></script>
+    <script src="src/asciiEngine.js"></script>
+    <script src="src/main.js"></script>
+  </body>
+</html>
